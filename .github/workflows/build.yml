@@ -1,0 +1,26 @@
+name: Build Rodin Kernel
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-kernel:
+    name: Build Kernel
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Build
+        uses: dabao1955/kernel_build_action@main
+        with:
+          kernel-url: https://github.com/MiCode/Xiaomi_Kernel_OpenSource
+          kernel-branch: bsp-rodin-v-oss
+          config: gki_defconfig
+          arch: arm64
+          aosp-clang: true
+          ksu: true
+          ksu-other: true
+          ksu-url: https://github.com/LyraVoid/FinaSU
+          anykernel3: true
+          
